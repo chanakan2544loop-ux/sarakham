@@ -1,0 +1,23 @@
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: #f8fafc;
+  background-image: url("../images/cat-pattern.svg");
+  background-repeat: repeat;
+  background-size: 260px 260px;
+}
+
+::selection {
+  background: rgba(196, 181, 253, 0.55);
+}
+
+.backdrop-blur {
+  backdrop-filter: blur(14px);
+}

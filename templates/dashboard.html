@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+  <div class="mb-6 flex flex-col gap-4 rounded-[2rem] border border-white/70 bg-white/75 p-6 shadow-xl backdrop-blur lg:flex-row lg:items-center lg:justify-between">
+    <div>
+      <p class="text-sm font-medium text-slate-500">Admin Dashboard</p>
+      <h1 class="text-3xl font-extrabold text-slate-900">ข้อมูลลูกค้าทั้งหมด</h1>
+      <p class="mt-2 text-sm text-slate-600">รวมทั้งหมด {{ total }} รายการ</p>
+    </div>
+
+    <form method="GET" class="flex w-full gap-3 lg:w-auto">
+      <input name="q" value="{{ query }}" placeholder="ค้นหาชื่อ / เบอร์ / อีเมล" class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 outline-none focus:border-violet-300 focus:ring-4 focus:ring-violet-100 lg:w-80">
+      <button class="rounded-2xl bg-violet-300 px-5 py-3 font-semibold text-slate-900 shadow-lg">ค้นหา</button>
+    </form>
+  </div>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="mb-5 space-y-2">
+        {% for category, message in messages %}
+          <div class="rounded-2xl px-4 py-3 text-sm font-medium
+            {% if category == 'success' %} bg-emerald-100 text-emerald-800
+            {% else %} bg-rose-100 text-rose-800 {% endif %}">
+            {{ message }}
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  <div class="overflow-hidden rounded-[2rem] border border-white/70 bg-white/80 shadow-2xl backdrop-blur">
+    <div class="overflow-x-auto">
+      <table class="min-w-full divide-y divide-slate-200">
+        <thead class="bg-slate-50">
+          <tr>
+            <th class="px-4 py-3 text-left text-sm font-bold text-slate-700">#</th>
+            <th class="px-4 py-3 text-left text-sm font-bold text-slate-700">ชื่อ-นามสกุล</th>
+            <th class="px-4 py-3 text-left text-sm font-bold text-slate-700">เบอร์โทรศัพท์</th>
+            <th class="px-4 py-3 text-left text-sm font-bold text-slate-700">อีเมล</th>
+            <th class="px-4 py-3 text-left text-sm font-bold text-slate-700">ประเภท</th>
+            <th class="px-4 py-3 text-left text-sm font-bold text-slate-700">หมายเหตุ</th>
+            <th class="px-4 py-3 text-left text-sm font-bold text-slate-700">เวลา</th>
+            <th class="px-4 py-3 text-left text-sm font-bold text-slate-700">จัดการ</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+          {% for c in customers %}
+          <tr class="hover:bg-slate-50/80">
+            <td class="px-4 py-4 text-sm text-slate-600">{{ c.id }}</td>
+            <td class="px-4 py-4 text-sm font-semibold text-slate-900">{{ c.fullname }}</td>
+            <td class="px-4 py-4 text-sm text-slate-600">{{ c.phone }}</td>
+            <td class="px-4 py-4 text-sm text-slate-600">{{ c.email }}</td>
+            <td class="px-4 py-4 text-sm">
+              <span class="rounded-full bg-pink-100 px-3 py-1 font-medium text-pink-700">{{ c.customer_type }}</span>
+            </td>
+            <td class="px-4 py-4 text-sm text-slate-600">{{ c.note or '-' }}</td>
+            <td class="px-4 py-4 text-sm text-slate-600">{{ c.created_at }}</td>
+            <td class="px-4 py-4 text-sm">
+              <form action="{{ url_for('delete_customer', customer_id=c.id) }}" method="POST" onsubmit="return confirm('ต้องการลบรายการนี้ใช่ไหม?');">
+                <button class="rounded-full bg-rose-100 px-4 py-2 font-semibold text-rose-700 hover:bg-rose-200">ลบ</button>
+              </form>
+            </td>
+          </tr>
+          {% else %}
+          <tr>
+            <td colspan="8" class="px-4 py-10 text-center text-sm text-slate-500">ไม่พบข้อมูลลูกค้า</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="mt-6 flex justify-end">
+    <a href="{{ url_for('admin_logout') }}" class="rounded-full bg-white/80 px-5 py-3 text-sm font-semibold text-slate-700 shadow-lg hover:bg-white">
+      ออกจากระบบ
+    </a>
+  </div>
+</section>
+{% endblock %}

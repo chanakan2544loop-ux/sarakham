@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="relative overflow-hidden">
+  <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+    <div class="grid items-center gap-10 lg:grid-cols-2">
+      <div class="space-y-6">
+        <span class="inline-flex items-center rounded-full border border-white/70 bg-white/70 px-4 py-2 text-sm font-medium text-slate-700 shadow-sm backdrop-blur">
+          ✨ Customer Booking & Lead Capture
+        </span>
+        <div class="space-y-4">
+          <h1 class="text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl">
+            Five Chomcheon Sarakham
+          </h1>
+          <p class="max-w-xl text-lg leading-8 text-slate-600">
+            เว็บไซต์บันทึกข้อมูลลูกค้าโทน pastel สไตล์พอร์ตโฟลิโอ ใช้งานง่าย สวยบนมือถือ และพร้อมต่อยอดยิงแอดได้จริง
+          </p>
+        </div>
+
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div class="rounded-3xl bg-white/75 p-5 shadow-lg backdrop-blur">
+            <div class="text-sm font-semibold text-slate-500">ดีไซน์</div>
+            <div class="mt-2 text-lg font-bold text-slate-900">Modern Pastel</div>
+            <div class="mt-1 text-sm text-slate-600">สะอาดตา อ่อนโยน ดูพรีเมียม</div>
+          </div>
+          <div class="rounded-3xl bg-white/75 p-5 shadow-lg backdrop-blur">
+            <div class="text-sm font-semibold text-slate-500">รองรับ</div>
+            <div class="mt-2 text-lg font-bold text-slate-900">Mobile & Desktop</div>
+            <div class="mt-1 text-sm text-slate-600">Responsive ครบทุกขนาดจอ</div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-3">
+          <a href="#contact-form" class="rounded-full bg-slate-900 px-6 py-3 text-sm font-semibold text-white shadow-lg transition hover:-translate-y-0.5 hover:bg-slate-800">
+            เริ่มบันทึกลูกค้า
+          </a>
+          <a href="/admin/login" class="rounded-full bg-white/80 px-6 py-3 text-sm font-semibold text-slate-800 shadow-lg transition hover:-translate-y-0.5 hover:bg-white">
+            เข้าหลังบ้าน
+          </a>
+        </div>
+      </div>
+
+      <div class="relative">
+        <div class="absolute -inset-6 rounded-[2rem] bg-gradient-to-br from-pink-200/70 via-violet-200/60 to-sky-200/70 blur-2xl"></div>
+        <div class="relative rounded-[2rem] border border-white/70 bg-white/80 p-6 shadow-2xl backdrop-blur">
+          <div class="mb-4 flex items-center justify-between">
+            <div>
+              <p class="text-sm font-medium text-slate-500">หน้าแรกของฟอร์ม</p>
+              <h2 class="text-2xl font-bold text-slate-900">บันทึกข้อมูลลูกค้า</h2>
+            </div>
+            <div class="rounded-2xl bg-pink-100 px-4 py-2 text-sm font-semibold text-pink-700">Cute Cat Theme</div>
+          </div>
+
+          {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+              <div class="mb-5 space-y-2">
+                {% for category, message in messages %}
+                  <div class="rounded-2xl px-4 py-3 text-sm font-medium
+                    {% if category == 'success' %} bg-emerald-100 text-emerald-800
+                    {% else %} bg-rose-100 text-rose-800 {% endif %}">
+                    {{ message }}
+                  </div>
+                {% endfor %}
+              </div>
+            {% endif %}
+          {% endwith %}
+
+          <form id="contact-form" action="{{ url_for('submit_customer') }}" method="POST" class="grid gap-4">
+            <div>
+              <label class="mb-2 block text-sm font-semibold text-slate-700">ชื่อ-นามสกุล</label>
+              <input name="fullname" required class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 outline-none transition focus:border-violet-300 focus:ring-4 focus:ring-violet-100" placeholder="กรอกชื่อ-นามสกุล">
+            </div>
+
+            <div class="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label class="mb-2 block text-sm font-semibold text-slate-700">เบอร์โทรศัพท์</label>
+                <input name="phone" required class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 outline-none transition focus:border-violet-300 focus:ring-4 focus:ring-violet-100" placeholder="08X-XXX-XXXX">
+              </div>
+              <div>
+                <label class="mb-2 block text-sm font-semibold text-slate-700">อีเมล</label>
+                <input name="email" type="email" required class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 outline-none transition focus:border-violet-300 focus:ring-4 focus:ring-violet-100" placeholder="name@example.com">
+              </div>
+            </div>
+
+            <div>
+              <label class="mb-2 block text-sm font-semibold text-slate-700">ประเภทลูกค้า</label>
+              <select name="customer_type" required class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 outline-none transition focus:border-violet-300 focus:ring-4 focus:ring-violet-100">
+                <option value="">เลือกประเภทลูกค้า</option>
+                <option>สนใจสินค้า</option>
+                <option>สอบถามบริการ</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="mb-2 block text-sm font-semibold text-slate-700">หมายเหตุ</label>
+              <textarea name="note" rows="4" class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 outline-none transition focus:border-violet-300 focus:ring-4 focus:ring-violet-100" placeholder="รายละเอียดเพิ่มเติม"></textarea>
+            </div>
+
+            <button type="submit" class="rounded-2xl bg-gradient-to-r from-pink-300 via-violet-300 to-sky-300 px-5 py-3 font-semibold text-slate-900 shadow-lg transition hover:-translate-y-0.5">
+              บันทึกข้อมูลลูกค้า
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="mx-auto max-w-7xl px-4 pb-14 sm:px-6 lg:px-8">
+  <div class="grid gap-4 md:grid-cols-3">
+    <div class="rounded-3xl bg-white/75 p-6 shadow-lg backdrop-blur">
+      <div class="text-2xl">🐾</div>
+      <h3 class="mt-3 text-lg font-bold text-slate-900">พื้นหลังน่ารัก</h3>
+      <p class="mt-2 text-sm text-slate-600">ลายแมวแบบบาง ๆ ให้เว็บดูเป็นมิตรและไม่รกสายตา</p>
+    </div>
+    <div class="rounded-3xl bg-white/75 p-6 shadow-lg backdrop-blur">
+      <div class="text-2xl">📱</div>
+      <h3 class="mt-3 text-lg font-bold text-slate-900">Responsive</h3>
+      <p class="mt-2 text-sm text-slate-600">จัดวางสวยทั้งจอใหญ่และหน้าจอโทรศัพท์</p>
+    </div>
+    <div class="rounded-3xl bg-white/75 p-6 shadow-lg backdrop-blur">
+      <div class="text-2xl">📈</div>
+      <h3 class="mt-3 text-lg font-bold text-slate-900">พร้อมยิงแอด</h3>
+      <p class="mt-2 text-sm text-slate-600">เตรียมจุดสำหรับ Facebook Pixel และ Google Analytics ไว้เรียบร้อย</p>
+    </div>
+  </div>
+</section>
+{% endblock %}
